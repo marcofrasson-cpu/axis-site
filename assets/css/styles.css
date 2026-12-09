@@ -3920,43 +3920,6 @@ h1.section-title { font-size: var(--fs-d2); }
   .pf-bottom { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-4) var(--sp-12); font-size: var(--fs-12); }
 }
 
-/* ==================== Contador: painel de instrumento ==================== */
-.stats--panel { padding: var(--space-section) 0; }
-.stats--panel .stats-kicker { text-align: center; color: var(--text-subtle); margin: 0 0 var(--sp-12); }
-.stats--panel .stats-grid {
-  position: relative; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
-  border: 1px solid var(--border-hairline); background: var(--ground-raised);
-}
-/* Cantoneiras (Corner Frame, 21st.dev): marcas de corte fora do quadro, sem
-   raio — le como instrumento, nao como cartao. Um pseudo, oito gradientes. */
-.stats--panel .stats-grid::before {
-  --cf: var(--text-subtle); --cl: var(--sp-12);
-  content: ""; position: absolute; inset: calc(-1 * var(--sp-8)); pointer-events: none;
-  background:
-    linear-gradient(var(--cf) 0 0) top left / var(--cl) 1px,
-    linear-gradient(var(--cf) 0 0) top left / 1px var(--cl),
-    linear-gradient(var(--cf) 0 0) top right / var(--cl) 1px,
-    linear-gradient(var(--cf) 0 0) top right / 1px var(--cl),
-    linear-gradient(var(--cf) 0 0) bottom left / var(--cl) 1px,
-    linear-gradient(var(--cf) 0 0) bottom left / 1px var(--cl),
-    linear-gradient(var(--cf) 0 0) bottom right / var(--cl) 1px,
-    linear-gradient(var(--cf) 0 0) bottom right / 1px var(--cl);
-  background-repeat: no-repeat;
-}
-.stats.stats--panel .stat-card {
-  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center;
-  padding: var(--sp-32) var(--sp-20); border: 0; border-left: 1px solid var(--border-hairline);
-}
-.stats.stats--panel .stat-card:first-child { border-left: 0; padding-left: var(--sp-20); }
-.stats--panel .stat-number { font-size: clamp(40px, 4.4vw, 64px); }
-.stats--panel .stat-label { margin: var(--sp-8) 0 0; max-width: 16ch; font-size: var(--fs-14); }
-@media (max-width: 768px) {
-  .stats--panel { padding: var(--space-section-tight) 0; }
-  .stats.stats--panel .stat-card { display: flex; grid-template-columns: none; column-gap: 0; padding: var(--sp-20) var(--sp-8); border-top: 0; border-left: 1px solid var(--border-hairline); }
-  .stats.stats--panel .stat-card:first-child { border-left: 0; border-top: 0; padding-top: var(--sp-20); }
-  .stats--panel .stat-number { font-size: 32px; }
-  .stats--panel .stat-label { margin-top: var(--sp-4); font-size: var(--fs-12); line-height: 1.35; max-width: 12ch; }
-}
 /* Blog: abertura lisa (mesma receita de /equipe e /servicos) */
 .bl-top--plain { position: relative; isolation: isolate; overflow: hidden; margin-top: calc(-1 * var(--header-box)); padding-top: calc(var(--header-box) + var(--space-hero-top)); }
 .bl-top--plain > .container { position: relative; z-index: 1; }
@@ -4038,3 +4001,27 @@ h1.section-title { font-size: var(--fs-d2); }
    e animacao ligada a timeline de rolagem: pausada, ela saltaria ao voltar. */
 .anim-off *, .anim-off *::before, .anim-off *::after { animation-play-state: paused !important; }
 .anim-off [data-parallax-layer] { animation-play-state: running !important; }
+
+/* ==================== A Axis em números — linha de base ==================== */
+/* Numeral grande na Spectral, em verde: e o unico acento da secao. Embaixo, o
+   rotulo e a origem do numero em mono (dado, nao prosa). Fios so entre colunas. */
+.nums { padding: var(--space-section) 0; background: var(--ground-deepest); border-block: 1px solid var(--border-hairline); }
+.nums-k { margin: 0 0 var(--sp-56); text-align: center; font: 600 var(--fs-12)/1 var(--font-body); letter-spacing: .22em; text-transform: uppercase; color: var(--text-muted); }
+.nums-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.nums-list li { display: flex; flex-direction: column; padding: 0 var(--sp-32); }
+.nums-list li + li { border-left: 1px solid var(--border-hairline); }
+.nums-n { font-family: var(--font-display); font-weight: 400; font-size: clamp(72px, 10vw, 152px); line-height: .85; letter-spacing: -.04em; color: var(--brand-green); font-variant-numeric: lining-nums tabular-nums; }
+.nums-u { font-size: .35em; vertical-align: 1.3em; margin-left: .04em; color: var(--text-muted); }
+.nums-t { margin-top: var(--sp-20); font: 600 var(--fs-16)/1.3 var(--font-body); color: var(--text-primary); }
+.nums-p { margin-top: var(--sp-4); font: 500 var(--fs-12)/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-subtle); }
+@media (max-width: 820px) {
+  .nums { padding: var(--space-section-tight) 0; }
+  .nums-k { margin-bottom: var(--sp-32); }
+  .nums-list { grid-template-columns: 1fr; }
+  /* celular: numeral a esquerda, rotulo e origem ao lado — tres linhas curtas */
+  .nums-list li { display: grid; grid-template-columns: 104px 1fr; grid-template-rows: auto auto; column-gap: var(--sp-20); align-items: end; padding: var(--sp-20) 0; }
+  .nums-list li + li { border-left: 0; border-top: 1px solid var(--border-hairline); }
+  .nums-n { grid-row: 1 / 3; font-size: 72px; }
+  .nums-t { margin-top: 0; align-self: end; }
+  .nums-p { align-self: start; }
+}

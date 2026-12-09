@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
-<link rel="stylesheet" href="/assets/css/styles.css?v=202612091530">
+<link rel="stylesheet" href="/assets/css/styles.css?v=202612091545">
 <noscript><style>.reveal,.reveal-stagger [class*="-card"],.blog-highlight.reveal .blog-feature-image,.blog-highlight.reveal .blog-feature-content{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "@id": "https://axisfitomed.com.br/#associacao", "name": "Axis FitoMed", "alternateName": "Associação Axis FitoMed", "taxID": "70.363.036/0001-15", "url": "https://axisfitomed.com.br/", "description": "Associação civil sem fins lucrativos em Florianópolis (SC), para cultivo, manipulação e dispensação de preparações de cannabis aos seus associados.", "email": "axisfitomed@gmail.com", "logo": "https://axisfitomed.com.br/assets/img/logo.svg", "areaServed": {"@type": "City", "name": "Florianópolis"}, "address": {"@type": "PostalAddress", "streetAddress": "Avenida Rio Branco, 817, Sala 902 — Centro Comercial Alexandre Carioni", "addressLocality": "Florianópolis", "addressRegion": "SC", "postalCode": "88015-203", "addressCountry": "BR"}}</script>
 </head>
@@ -173,25 +173,16 @@
   </div>
 </section>
 
-<!-- A Axis em números: painel de instrumento, estatico. Tres celulas iguais com
-     fio entre elas; no celular continuam lado a lado. -->
-<section class="stats stats--panel band-lift" data-mesh="off" aria-labelledby="stats-title">
+<!-- A Axis em números: tres numerais grandes na linha de base, cada um com a
+     origem do numero embaixo (de onde ele vem). Estatico. -->
+<section class="nums" aria-labelledby="stats-title">
   <div class="container">
-    <h2 id="stats-title" class="stats-kicker">A Axis em números</h2>
-    <div class="stats-grid">
-      <article class="stat-card">
-        <div class="stat-number">3</div>
-        <p class="stat-label">Médicos com RQE</p>
-      </article>
-      <article class="stat-card">
-        <div class="stat-number">10<span class="stat-affix">+</span></div>
-        <p class="stat-label">Anos de experiência clínica</p>
-      </article>
-      <article class="stat-card">
-        <div class="stat-number">12</div>
-        <p class="stat-label">Referências científicas</p>
-      </article>
-    </div>
+    <h2 id="stats-title" class="nums-k">A Axis em números</h2>
+    <ul class="nums-list">
+      <li><span class="nums-n">3</span><span class="nums-t">Médicos com RQE</span><span class="nums-p">CRM-PR · RQE ativos</span></li>
+      <li><span class="nums-n">10<span class="nums-u">+</span></span><span class="nums-t">Anos de experiência clínica</span><span class="nums-p">dor crônica musculoesquelética</span></li>
+      <li><span class="nums-n">12</span><span class="nums-t">Referências científicas</span><span class="nums-p">revisões e ensaios · com DOI</span></li>
+    </ul>
   </div>
 </section>
 
@@ -648,7 +639,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=202612091530"></script>
+<script src="/assets/js/main.js?v=202612091545"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
