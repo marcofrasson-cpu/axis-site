@@ -2,7 +2,8 @@
 // Nunca registra em log o conteudo da mensagem nem os dados da pessoa.
 
 const DESTINO = 'axisfitomed@gmail.com';
-const REMETENTE = 'Site Axis FitoMed <formulario@axisfitomed.com.br>';
+// sem dominio verificado: a Resend so entrega do onboarding@resend.dev para o e-mail dono da conta (o DESTINO)
+const REMETENTE = 'Site Axis FitoMed <onboarding@resend.dev>';
 const ASSUNTOS = ['Quero me associar', 'Dúvida sobre a associação', 'Quero apoiar a associação', 'Imprensa', 'Outro'];
 const LIMITE = { nome: 120, email: 254, telefone: 40, cidade: 80, mensagem: 5000 };
 const EMAIL_OK = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/;
