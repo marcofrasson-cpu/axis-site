@@ -4075,13 +4075,18 @@ h1.section-title { font-size: var(--fs-d2); }
 }
 .tn-prompt { position: absolute; bottom: var(--sp-32); left: 0; right: 0; margin: 0; text-align: center; font-family: var(--font-body); font-size: var(--fs-12); letter-spacing: .3em; text-transform: uppercase; color: var(--text-subtle); }
 .tn-prompt::after { content: ''; display: block; width: 1px; height: 24px; margin: var(--sp-8) auto 0; background: linear-gradient(var(--brand-green), transparent); }
-/* Celular: sem pino, sem 3D — titulo e os cartoes em grade de duas colunas. O JS nao pinta. */
+/* Celular: sem pino, sem 3D — titulo e uma faixa de cartoes que desliza de lado (scroll-snap).
+   Cartao paisagem: as fotos sao largas e no retrato o assunto caia fora do quadro. O JS nao pinta. */
 @media (max-width: 700px) {
   .tn { height: auto; }
   .tn-pin { position: static; height: auto; perspective: none; display: block; padding: var(--space-section-tight) 0; }
   .tn-grid, .tn-glow, .tn-ring, .tn-prompt { display: none; }
   .tn-center { transform: none !important; opacity: 1 !important; margin: 0 auto; }
-  .tn-space { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-12); padding: var(--sp-32) var(--sp-20) 0; }
-  .tn-card { position: static; width: auto; opacity: 1 !important; transform: none !important; }
-  .tn-card:nth-child(n+7) { display: none; }   /* seis bastam parados; nove sao cinco telas */
+  .tn-space {
+    position: static; display: flex; gap: var(--sp-12); padding: var(--sp-32) var(--sp-20) var(--sp-8);
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sp-20);
+    overscroll-behavior-x: contain; scrollbar-width: none; pointer-events: auto;
+  }
+  .tn-space::-webkit-scrollbar { display: none; }
+  .tn-card { position: static; flex: 0 0 82%; width: auto; aspect-ratio: 4 / 3; scroll-snap-align: start; opacity: 1 !important; transform: none !important; }
 }
