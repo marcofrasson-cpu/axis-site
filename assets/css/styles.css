@@ -2950,9 +2950,12 @@ body { overflow-x: clip; }
 .ct-submit { width: 100%; padding: 14px 20px; font-size: var(--fs-16); font-weight: 600; }
 .ct-submit svg { width: 18px; height: 18px; transition: transform 200ms var(--ease-settle); }
 .ct-submit:hover svg { transform: translateX(4px); }
-/* A nota vem ANTES do botao (e o descreve via aria-describedby): quem clica
-   precisa saber que o envio acontece no proprio aplicativo de e-mail. */
-.ct-note { font-size: var(--fs-12); line-height: 1.5; color: var(--text-muted); text-align: center; margin: 0 0 var(--sp-12); }
+.ct-submit[disabled] { opacity: .7; cursor: progress; }
+/* campo-isca anti-robo: fora da tela, nao some do DOM (robo ignora display:none) */
+.ct-isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ct-aviso--erro { color: var(--text-primary); }
+.ct-planob { width: 100%; margin-top: var(--sp-12); }
+.ct-ok { font-family: var(--font-body); font-size: var(--fs-16); line-height: 1.6; color: var(--text-primary); text-align: center; outline: none; }
 .ct-aviso a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 /* Erro de campo: texto sob o campo + fio na cor de sinal. Nunca so cor. */
 .ct-erro { display: block; margin-top: var(--sp-4); font-size: var(--fs-12); line-height: 1.4; color: var(--signal-error); }

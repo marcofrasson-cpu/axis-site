@@ -66,7 +66,7 @@
 <!-- Contato (login-form/Smokey, porte em vanilla): fundo WebGL com ondas de
      fumaca verde que seguem o ponteiro (shader do componente, cor da paleta),
      sob um veu desfocado; o formulario e um cartao de vidro com rotulos que
-     flutuam ao focar. O envio (mailto) e os ids dos campos nao mudam. -->
+     flutuam ao focar. O envio vai para /api/contato (Resend); o mailto fica de plano B. -->
 <section class="section ct-section sk reveal">
   <canvas class="sk-field" aria-hidden="true"></canvas>
   <div class="sk-veil" aria-hidden="true"></div>
@@ -79,16 +79,13 @@
     </div>
 
     <form class="ct-form" id="contatoForm" novalidate>
+      <div class="ct-field"><input type="text" id="nome" name="nome" required maxlength="120" autocomplete="name" placeholder=" "><label for="nome">Nome completo *</label></div>
       <div class="ct-row">
-        <div class="ct-field"><input type="text" id="nome" name="nome" required autocomplete="given-name" placeholder=" "><label for="nome">Nome *</label></div>
-        <div class="ct-field"><input type="text" id="sobrenome" name="sobrenome" required autocomplete="family-name" placeholder=" "><label for="sobrenome">Sobrenome *</label></div>
+        <div class="ct-field"><input type="email" id="email" name="email" required maxlength="254" autocomplete="email" placeholder=" "><label for="email">E-mail *</label></div>
+        <div class="ct-field"><input type="tel" id="telefone" name="telefone" maxlength="40" autocomplete="tel" placeholder=" "><label for="telefone">WhatsApp / Telefone</label></div>
       </div>
       <div class="ct-row">
-        <div class="ct-field"><input type="email" id="email" name="email" required autocomplete="email" placeholder=" "><label for="email">E-mail *</label></div>
-        <div class="ct-field"><input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder=" "><label for="telefone">WhatsApp / Telefone</label></div>
-      </div>
-      <div class="ct-row">
-        <div class="ct-field"><input type="text" id="cidade" name="cidade" autocomplete="address-level2" placeholder=" "><label for="cidade">Cidade</label></div>
+        <div class="ct-field"><input type="text" id="cidade" name="cidade" maxlength="80" autocomplete="address-level2" placeholder=" "><label for="cidade">Cidade</label></div>
         <div class="ct-field ct-field--select"><select id="assunto" name="assunto">
             <option>Quero me associar</option>
             <option>Dúvida sobre a associação</option>
@@ -97,11 +94,12 @@
             <option>Outro</option>
           </select><label for="assunto">Assunto</label></div>
       </div>
-      <div class="ct-field"><textarea id="mensagem" name="mensagem" rows="3" required placeholder=" "></textarea><label for="mensagem">Mensagem *</label></div>
+      <div class="ct-field"><textarea id="mensagem" name="mensagem" rows="3" maxlength="5000" placeholder=" "></textarea><label for="mensagem">Mensagem</label></div>
       <p class="ct-privacy-note">Não envie exames, laudos ou informações clínicas sensíveis por este formulário. Quando necessário, nossa equipe solicitará esses dados por um canal seguro.</p>
       <label class="ct-consent"><input type="checkbox" id="consent" required><span>Concordo em ser contatado pela Axis FitoMed sobre a minha solicitação e com o tratamento dos meus dados para esse fim, nos termos da <a href="/privacidade">Política de Privacidade</a>.</span></label>
-      <p class="ct-note" id="contatoNota">O botão abre o seu aplicativo de e-mail com a mensagem pronta. Ela só chega à associação quando você a enviar por lá.</p>
-      <button type="submit" class="btn btn-primary ct-submit" aria-describedby="contatoNota">Preparar e-mail<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <!-- campo-isca: fora da tela e fora do Tab; so robo preenche -->
+      <div class="ct-isca" aria-hidden="true"><label for="site">Site</label><input type="text" id="site" name="site" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="btn btn-primary ct-submit"><span class="ct-submit-txt">Enviar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="ct-aviso" id="contatoAviso" role="status" hidden></p>
     </form>
     <!-- Canais numa linha sob o cartao: e-mail e horario sao a resposta mais curta da pagina. -->

@@ -165,21 +165,17 @@
     });
   }
 
-  // ========== Formulario de contato (monta mailto) ==========
-  // Nao ha servidor de envio: o botao prepara o e-mail no aplicativo do
-  // visitante, e quem envia e ele. Por isso o rotulo e "Preparar e-mail" e o
-  // retorno nunca diz que a mensagem foi enviada. Erro aparece no campo, em
-  // texto (o balao nativo some sozinho e nao fala com leitor de tela).
-  // Envio direto exige o que o site estatico nao tem: um endpoint no servidor
-  // (ex.: funcao serverless no Vercel) ligado a um provedor de e-mail
-  // transacional, com a chave em variavel de ambiente, validacao repetida no
-  // servidor e protecao anti-spam. Ate la, fica o mailto.
+  // ========== Formulario de contato (envia por /api/contato) ==========
+  // A funcao serverless revalida tudo e envia pela Resend. Se ela falhar, o que
+  // foi digitado fica no formulario e aparece o plano B: o mailto, que abre o
+  // aplicativo de e-mail da pessoa com a mensagem pronta. Erro de campo aparece
+  // em texto (o balao nativo some sozinho e nao fala com leitor de tela).
   var contatoForm = document.getElementById('contatoForm');
   if (contatoForm) {
     var ERROS = {
-      nome: 'Informe o seu nome.', sobrenome: 'Informe o seu sobrenome.',
+      nome: 'Informe o seu nome completo.',
       email: 'Informe um e-mail válido, como nome@exemplo.com.',
-      mensagem: 'Escreva a sua mensagem.', consent: 'Marque para concordar antes de preparar o e-mail.'
+      mensagem: 'Escreva a sua mensagem.', consent: 'Marque para concordar antes de enviar.'
     };
     var marca = function (el) {
       var id = 'erro-' + el.id, msg = document.getElementById(id), ruim = !el.validity.valid;
@@ -195,25 +191,29 @@
       else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
       return !ruim;
     };
-    var campos = [].slice.call(contatoForm.querySelectorAll('[required]'));
+    // Mensagem so e obrigatoria quando o assunto nao e "Quero me associar"
+    var msgEl = document.getElementById('mensagem'), assuntoEl = document.getElementById('assunto');
+    var msgLabel = contatoForm.querySelector('label[for="mensagem"]');
+    var ajustaMensagem = function () {
+      var obrig = assuntoEl.value !== 'Quero me associar';
+      msgEl.required = obrig; msgLabel.textContent = obrig ? 'Mensagem *' : 'Mensagem';
+      if (msgEl.hasAttribute('aria-invalid')) marca(msgEl);
+    };
+    assuntoEl.addEventListener('change', ajustaMensagem); ajustaMensagem();
+    var campos = [].slice.call(contatoForm.querySelectorAll('[required]')).concat(msgEl);
     campos.forEach(function (el) {
       // so corrige depois da primeira tentativa: nao acusa erro enquanto a pessoa digita pela primeira vez
       el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () { if (el.hasAttribute('aria-invalid')) marca(el); });
     });
-    contatoForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var invalidos = campos.filter(function (el) { return !marca(el); });
-      if (invalidos.length) { invalidos[0].focus(); return; }
-      var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-      var assunto = g('assunto') || 'Contato';
-      var subject = 'Contato site — ' + assunto + ' — ' + g('nome') + ' ' + g('sobrenome');
-      var consentEl = document.getElementById('consent');
+    var g = function (id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var consentEl = document.getElementById('consent');
+    var mailto = function () {
       var body = [
-        'Nome: ' + g('nome') + ' ' + g('sobrenome'),
+        'Nome: ' + g('nome'),
         'E-mail: ' + g('email'),
         'WhatsApp/Telefone: ' + g('telefone'),
         'Cidade: ' + g('cidade'),
-        'Assunto: ' + assunto,
+        'Assunto: ' + g('assunto'),
         '',
         'Mensagem:',
         g('mensagem'),
@@ -221,20 +221,45 @@
         // registra o aceite: o formulario exige o consentimento, entao ele precisa
         // chegar junto — sem isso a associacao nao guarda prova nenhuma
         '---',
-        'Consentimento LGPD: ' + (consentEl && consentEl.checked ? 'aceito' : 'nao aceito') +
-          ' (enviado pelo formulario do site)'
+        'Consentimento LGPD: ' + (consentEl.checked ? 'aceito' : 'nao aceito') + ' (enviado pelo formulario do site)'
       ].join('\n');
-
-      // O mailto pede ao sistema que abra o cliente de e-mail; a pagina nao tem
-      // como saber se abriu. O retorno diz o que aconteceu de verdade e da a saida.
-      var aviso = document.getElementById('contatoAviso');
-      if (aviso) {
-        aviso.hidden = false; aviso.textContent = '';
-        var link = document.createElement('a'); link.href = 'mailto:axisfitomed@gmail.com'; link.textContent = 'axisfitomed@gmail.com';
-        aviso.append('Pedimos ao seu dispositivo que abra o e-mail com a mensagem pronta. Revise e envie por lá — os dados continuam aqui no formulário. Se nada abriu, escreva para ', link, '.');
+      return 'mailto:axisfitomed@gmail.com?subject=' +
+        encodeURIComponent('Contato site — ' + g('assunto') + ' — ' + g('nome')) + '&body=' + encodeURIComponent(body);
+    };
+    var botao = contatoForm.querySelector('.ct-submit'), botaoTxt = botao.querySelector('.ct-submit-txt');
+    var aviso = document.getElementById('contatoAviso'), planoB = null;
+    var falhou = function () {
+      aviso.hidden = false; aviso.classList.add('ct-aviso--erro');
+      aviso.textContent = 'Não conseguimos enviar agora. O que você escreveu continua aqui — tente de novo em instantes ou envie pelo seu e-mail.';
+      if (!planoB) {
+        planoB = document.createElement('a'); planoB.className = 'btn btn-ghost ct-planob';
+        planoB.textContent = 'Enviar pelo meu e-mail';
+        aviso.insertAdjacentElement('afterend', planoB);
       }
-      window.location.href = 'mailto:axisfitomed@gmail.com?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      planoB.href = mailto(); // refeito a cada falha: leva o texto atual
+    };
+    contatoForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (botao.disabled) return;
+      var invalidos = campos.filter(function (el) { return !marca(el); });
+      if (invalidos.length) { invalidos[0].focus(); return; }
+      botao.disabled = true; botaoTxt.textContent = 'Enviando…';
+      fetch('/api/contato', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome: g('nome'), email: g('email'), telefone: g('telefone'), cidade: g('cidade'),
+          assunto: g('assunto'), mensagem: g('mensagem'), consent: consentEl.checked, site: g('site')
+        })
+      }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) {
+        if (d && d.ok) {
+          var ok = document.createElement('p'); ok.className = 'ct-form ct-ok'; ok.tabIndex = -1; ok.setAttribute('role', 'status');
+          ok.textContent = 'Recebemos a sua mensagem. Respondemos em até um dia útil.';
+          contatoForm.replaceWith(ok); ok.focus();
+          return;
+        }
+        botao.disabled = false; botaoTxt.textContent = 'Enviar';
+        falhou();
+      });
     });
   }
 
