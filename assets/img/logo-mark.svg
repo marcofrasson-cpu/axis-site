@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <g transform="translate(128,128) scale(1.42) translate(-99.8,-90)" fill="none" stroke-linejoin="miter">
-    <polygon points="60,46 99.8,68 99.8,112 60,134 20.2,112 20.2,68" stroke="#3a4a52" stroke-width="5"/>
-    <polygon points="99.8,68 139.6,46 179.4,68 179.4,112 139.6,134 99.8,112" stroke="#5fc89b" stroke-width="5"/>
-    <path d="M 126.6 116 L 139.6 58 L 152.6 116 M 131.1 95 L 148.1 95" stroke="#5fc89b" stroke-width="5" stroke-linecap="butt"/>
-    <circle cx="99.8" cy="68" r="6" fill="#5fc89b" stroke="none"/>
-    <circle cx="99.8" cy="112" r="6" fill="#5fc89b" stroke="none"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="77 237 617 379" width="617" height="379"><defs><filter id="ds" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#050b13" flood-opacity="0.40"/></filter></defs><g filter="url(#ds)"><path d="M97.3586247141768 596.0 233.7365319841732 257.0H280.9139029504237L417.0 596.0H348.42269831784654L257.66568251490764 349.79814369059363L166.13048633372932 596.0ZM186.85002129662837 529.6585642569719 206.40184040698975 473.4348983436267H308.2485945276071L328.77315395360694 529.6585642569719Z" fill="#f2f5f9"/><path d="M437 356H500L547.5 421.5L516 465ZM595 487L674 596H611L563.2 530Z" fill="#f2f5f9"/><path d="M611 356H675L500 596H437Z" fill="#7bc69e"/></g></svg>
