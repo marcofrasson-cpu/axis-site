@@ -2328,6 +2328,8 @@ function campoDeFluxo(sec, canvas, opts) {
   var canvas = root.querySelector('.wc-canvas'), live = root.querySelector('.wc-live');
   var items = [].slice.call(root.querySelectorAll('.wc-list li'));
   if (!canvas || !items.length || !window.WebGL2RenderingContext) return;
+  // celular: o anel encolhe o cartão e o texto pintado sai pequeno e borrado — lá a lista HTML é o carrossel
+  if (window.matchMedia('(max-width: 700px)').matches) return;
 
   var PALETTES = {
     verde: [
