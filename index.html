@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg">
-<link rel="stylesheet" href="/assets/css/styles.css?v=202612091330">
+<link rel="stylesheet" href="/assets/css/styles.css?v=202612091600">
 <noscript><style>.reveal,.reveal-stagger [class*="-card"],.blog-highlight.reveal .blog-feature-image,.blog-highlight.reveal .blog-feature-content{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "@id": "https://axisfitomed.com.br/#associacao", "name": "Axis FitoMed", "alternateName": "Associação Axis FitoMed", "url": "https://axisfitomed.com.br/", "description": "Associação civil sem fins lucrativos, em constituição em Florianópolis (SC), para cultivo, manipulação e dispensação de preparações de cannabis aos seus associados.", "email": "contato@axisfitomed.com.br", "logo": "https://axisfitomed.com.br/assets/img/logo.svg", "areaServed": {"@type": "City", "name": "Florianópolis"}, "address": {"@type": "PostalAddress", "streetAddress": "Avenida Rio Branco, 817, Sala 902 — Centro Comercial Alexandre Carioni", "addressLocality": "Florianópolis", "addressRegion": "SC", "postalCode": "88015-203", "addressCountry": "BR"}}</script>
 </head>
@@ -155,60 +155,36 @@
   </div>
 </section>
 
-
-<!-- Túnel — porte em vanilla do perspective-tunnel-hero (21st.dev). O scroll da
-     pagina atravessa o que a associacao e: seis fotos proprias do site voam — o que a associacao faz, da ciencia a dispensacao (consulta NAO: quem prescreve e o medico do paciente) — pela
-     camera enquanto o titulo central cresce. No celular vira grade de duas colunas. -->
-<section class="tn" data-tn aria-labelledby="tn-title">
-  <div class="tn-pin">
-    <div class="tn-grid" aria-hidden="true"></div>
-    <div class="tn-glow" aria-hidden="true"></div>
-    <div class="tn-ring tn-ring--a" aria-hidden="true"></div>
-    <div class="tn-ring tn-ring--b" aria-hidden="true"></div>
-    <div class="tn-center" data-tn-center>
-      <span class="tn-eyebrow">Por dentro da Axis</span>
-      <h2 id="tn-title" class="tn-title">Ciência, planta e <span class="accent">cuidado</span>.</h2>
-      <p class="tn-sub">O que faz a associação, da molécula ao acompanhamento.</p>
+<!-- Manifesto — a frase sobre a onda. A onda e o shader "wave" do SiriWave
+     (porte em vanilla, WebGL cru): uma linha de luz que respira, como voz.
+     Fica abaixo do texto, nunca atras dele. -->
+<section class="manifesto reveal" data-mw data-palette="meio">
+  <div class="container">
+    <div class="manifesto-text">
+      <p class="manifesto-kicker">Nossa premissa</p>
+      <p class="manifesto-lead">Contra o achismo, apresentamos <span class="hl">métodos</span>.</p>
+      <p class="manifesto-body">Cada conduta nasce de estudo e acompanhamento — não de modismo nem de promessa fácil.</p>
     </div>
-    <div class="tn-space" data-tn-space>
-      <figure class="tn-card" data-tn-card><picture><source type="image/avif" srcset="/assets/img/cena-molecular-1600.avif"><img src="/assets/img/cena-molecular-1600.webp" alt="" loading="lazy" decoding="async"></picture><figcaption>Ciência</figcaption></figure>
-      <figure class="tn-card" data-tn-card><picture><source type="image/avif" srcset="/assets/img/resina-macro-1600.avif"><img src="/assets/img/resina-macro-1600.webp" alt="" loading="lazy" decoding="async"></picture><figcaption>Cultivo</figcaption></figure>
-      <figure class="tn-card" data-tn-card><picture><source type="image/avif" srcset="/assets/img/blog-rigor-800.avif"><img src="/assets/img/blog-rigor-800.webp" alt="" loading="lazy" decoding="async"></picture><figcaption>Análise laboratorial</figcaption></figure>
-      <figure class="tn-card" data-tn-card><picture><source type="image/avif" srcset="/assets/img/vias-campo-1600.avif"><img src="/assets/img/vias-campo-1600.webp" alt="" loading="lazy" decoding="async"></picture><figcaption>Rastreabilidade</figcaption></figure>
-      <figure class="tn-card" data-tn-card><picture><source type="image/avif" srcset="/assets/img/sobre-escuta-1600.avif"><img src="/assets/img/sobre-escuta-1600.webp" alt="" loading="lazy" decoding="async"></picture><figcaption>Filiação</figcaption></figure>
-      <figure class="tn-card" data-tn-card><picture><source type="image/avif" srcset="/assets/img/gota-oleo-1600.avif"><img src="/assets/img/gota-oleo-1600.webp" alt="" loading="lazy" decoding="async"></picture><figcaption>Dispensação</figcaption></figure>
-    </div>
-    <p class="tn-prompt" data-tn-prompt aria-hidden="true">Role para explorar</p>
   </div>
+  <canvas class="mf-wave" aria-hidden="true"></canvas>
 </section>
 
-<!-- Em destaque -->
-<!-- Contador como painel de instrumento: tres celulas iguais lado a lado (tambem
-     no celular), numeral centrado, rotulo abaixo, fios entre elas, dentro de um
-     painel de contorno fino. O kicker vira legenda do painel. -->
-<!-- data-mesh="off": a faixa continua clara, mas sem campo animado. Numeros
-     nao competem com fundo em movimento. -->
-<section class="stats stats--panel band-lift reveal reveal-stagger" data-mesh="off" aria-labelledby="stats-title">
+<!-- A Axis em números: anel de cartões (Warp Carousel, porte em vanilla — main.js).
+     Os números moram nas <li>: o JS pinta os cartões a partir delas, o leitor de
+     tela lê a lista, e sem WebGL2 a lista é o que aparece. -->
+<section class="wc-sec band-lift" aria-labelledby="stats-title">
   <div class="container">
     <h2 id="stats-title" class="stats-kicker">A Axis em números</h2>
-    <!-- Numeral na display face, rotulo colado. Desktop: tres colunas com fio;
-         mobile: ficha em linhas (numero | rotulo). O "+" e cinza: numero nao
-         clica. As guardas do contador (aba oculta, reduced-motion) estao em
-         main.js e escrevem o valor final direto. -->
-    <div class="stats-grid">
-      <article class="stat-card">
-        <div class="stat-number" data-target="3">3</div>
-        <p class="stat-label">Médicos especialistas com RQE</p>
-      </article>
-      <article class="stat-card">
-        <div class="stat-number" data-target="10" data-suffix="+">10+</div>
-        <p class="stat-label">Anos de experiência clínica</p>
-      </article>
-      <article class="stat-card">
-        <div class="stat-number" data-target="100" data-suffix="+">100+</div>
-        <p class="stat-label">Pacientes em tratamento</p>
-      </article>
-    </div>
+  </div>
+  <div class="wc" data-wc data-palette="noite" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="A Axis em números — use as setas para girar">
+    <canvas class="wc-canvas" aria-hidden="true"></canvas>
+    <ul class="wc-list">
+      <li data-value="3" data-title="Médicos|com RQE" data-footer="Formação em medicina endocanabinoide" data-detail="ring"><strong>3</strong> médicos com RQE — formação em medicina endocanabinoide</li>
+      <li data-value="10" data-unit="+" data-title="Anos de|experiência clínica" data-footer="Dor crônica musculoesquelética" data-detail="wave"><strong>10+</strong> anos de experiência clínica — dor crônica musculoesquelética</li>
+      <li data-value="100" data-unit="%" data-title="Lotes com|Certificado de Análise" data-footer="Só dispensamos com CoA" data-detail="slider" data-labels="Cultivo|Dispensação"><strong>100%</strong> dos lotes com Certificado de Análise — só dispensamos com CoA</li>
+      <li data-value="12" data-title="Referências|científicas" data-footer="Revisões e ensaios clínicos" data-detail="none"><strong>12</strong> referências científicas — revisões e ensaios clínicos</li>
+    </ul>
+    <p class="wc-live" aria-live="polite"></p>
   </div>
 </section>
 
@@ -326,23 +302,6 @@
         <p>Conteúdo técnico de alta qualidade para ampliar a autonomia de pacientes, familiares e profissionais de saúde.</p>
       <a class="dc-proof bento-cta" href="/ciencia"><span class="bento-cta-in">Ver os estudos<span aria-hidden="true"> →</span></span></a>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- Manifesto — cena cheia: tipo grande sobre a fotografia autoral -->
-<section class="manifesto reveal" data-parallax>
-  <picture>
-    <source type="image/avif" srcset="/assets/img/gota-oleo-1600.avif 1600w, /assets/img/gota-oleo.avif 2400w" sizes="100vw">
-    <source type="image/webp" srcset="/assets/img/gota-oleo-1600.webp 1600w, /assets/img/gota-oleo.webp 2400w" sizes="100vw">
-    <img class="mf-bg" src="/assets/img/gota-oleo.jpg" alt="" loading="lazy" decoding="async" width="2400" height="1339" data-parallax-layer=".30">
-  </picture>
-  <div class="mf-veil" aria-hidden="true"></div>
-  <div class="container">
-    <div class="manifesto-text" data-parallax-layer=".10">
-      <p class="manifesto-kicker">Nossa premissa</p>
-      <p class="manifesto-lead">Contra o achismo, apresentamos <span class="hl">métodos</span>.</p>
-      <p class="manifesto-body">Cada conduta nasce de estudo e acompanhamento — não de modismo nem de promessa fácil.</p>
     </div>
   </div>
 </section>
@@ -682,7 +641,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=202610261213"></script>
+<script src="/assets/js/main.js?v=202612091600"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
