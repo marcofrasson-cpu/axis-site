@@ -230,10 +230,10 @@
       var aviso = document.getElementById('contatoAviso');
       if (aviso) {
         aviso.hidden = false; aviso.textContent = '';
-        var link = document.createElement('a'); link.href = 'mailto:contato@axisfitomed.com.br'; link.textContent = 'contato@axisfitomed.com.br';
+        var link = document.createElement('a'); link.href = 'mailto:axisfitomed@gmail.com'; link.textContent = 'axisfitomed@gmail.com';
         aviso.append('Pedimos ao seu dispositivo que abra o e-mail com a mensagem pronta. Revise e envie por lá — os dados continuam aqui no formulário. Se nada abriu, escreva para ', link, '.');
       }
-      window.location.href = 'mailto:contato@axisfitomed.com.br?subject=' +
+      window.location.href = 'mailto:axisfitomed@gmail.com?subject=' +
         encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
   }
