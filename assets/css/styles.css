@@ -4016,3 +4016,13 @@ h1.section-title { font-size: var(--fs-d2); }
   .nums-t { margin-top: 0; align-self: end; }
   .nums-p { align-self: start; }
 }
+
+/* Seletor de idioma no menu: so a sigla do outro idioma, discreta ao lado do botao */
+.nav-lang {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 40px; height: 40px; padding: 0 var(--sp-8);
+  font-size: var(--fs-12); font-weight: 600; letter-spacing: .08em;
+  color: var(--text-muted); border-radius: var(--r-pill);
+  transition: color 120ms ease, background 120ms ease;
+}
+.nav-lang:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }

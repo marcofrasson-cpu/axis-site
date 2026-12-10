@@ -1,4 +1,6 @@
 // Axis FitoMed — site main.js (sem libs)
+// Paginas em /en/ tem lang="en": os textos que o JS escreve seguem o idioma da pagina.
+var AXIS_EN = document.documentElement.lang.indexOf('en') === 0;
 (function () {
   // Hamburger
   var toggle = document.querySelector('.nav-toggle');
@@ -7,7 +9,7 @@
     var setMenu = function (open) {
       nav.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.setAttribute('aria-label', open ? 'fechar menu' : 'abrir menu');
+      toggle.setAttribute('aria-label', open ? (AXIS_EN ? 'close menu' : 'fechar menu') : (AXIS_EN ? 'open menu' : 'abrir menu'));
     };
     toggle.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
     // Fecha ao clicar em link
@@ -173,9 +175,9 @@
   var contatoForm = document.getElementById('contatoForm');
   if (contatoForm) {
     var ERROS = {
-      nome: 'Informe o seu nome completo.',
-      email: 'Informe um e-mail válido, como nome@exemplo.com.',
-      mensagem: 'Escreva a sua mensagem.', consent: 'Marque para concordar antes de enviar.'
+      nome: (AXIS_EN ? 'Please enter your full name.' : 'Informe o seu nome completo.'),
+      email: (AXIS_EN ? 'Please enter a valid email, such as name@example.com.' : 'Informe um e-mail válido, como nome@exemplo.com.'),
+      mensagem: (AXIS_EN ? 'Please write your message.' : 'Escreva a sua mensagem.'), consent: (AXIS_EN ? 'Please check the box to agree before sending.' : 'Marque para concordar antes de enviar.')
     };
     var marca = function (el) {
       var id = 'erro-' + el.id, msg = document.getElementById(id), ruim = !el.validity.valid;
@@ -186,7 +188,7 @@
         var f = el.closest('.ct-field');
         if (f) f.appendChild(msg); else el.closest('.ct-consent').insertAdjacentElement('afterend', msg);
       }
-      if (msg) { msg.textContent = ruim ? ERROS[el.id] || 'Confira este campo.' : ''; msg.hidden = !ruim; }
+      if (msg) { msg.textContent = ruim ? ERROS[el.id] || (AXIS_EN ? 'Please check this field.' : 'Confira este campo.') : ''; msg.hidden = !ruim; }
       if (ruim) { el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', id); }
       else { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }
       return !ruim;
@@ -196,7 +198,7 @@
     var msgLabel = contatoForm.querySelector('label[for="mensagem"]');
     var ajustaMensagem = function () {
       var obrig = assuntoEl.value !== 'Quero me associar';
-      msgEl.required = obrig; msgLabel.textContent = obrig ? 'Mensagem *' : 'Mensagem';
+      msgEl.required = obrig; msgLabel.textContent = (obrig ? (AXIS_EN ? 'Message *' : 'Mensagem *') : (AXIS_EN ? 'Message' : 'Mensagem'));
       if (msgEl.hasAttribute('aria-invalid')) marca(msgEl);
     };
     assuntoEl.addEventListener('change', ajustaMensagem); ajustaMensagem();
@@ -230,10 +232,10 @@
     var aviso = document.getElementById('contatoAviso'), planoB = null;
     var falhou = function () {
       aviso.hidden = false; aviso.classList.add('ct-aviso--erro');
-      aviso.textContent = 'Não conseguimos enviar agora. O que você escreveu continua aqui — tente de novo em instantes ou envie pelo seu e-mail.';
+      aviso.textContent = (AXIS_EN ? 'We couldn\'t send your message right now. What you wrote is still here — try again in a moment or send it from your own email.' : 'Não conseguimos enviar agora. O que você escreveu continua aqui — tente de novo em instantes ou envie pelo seu e-mail.');
       if (!planoB) {
         planoB = document.createElement('a'); planoB.className = 'btn btn-ghost ct-planob';
-        planoB.textContent = 'Enviar pelo meu e-mail';
+        planoB.textContent = (AXIS_EN ? 'Send from my email' : 'Enviar pelo meu e-mail');
         aviso.insertAdjacentElement('afterend', planoB);
       }
       planoB.href = mailto(); // refeito a cada falha: leva o texto atual
@@ -243,7 +245,7 @@
       if (botao.disabled) return;
       var invalidos = campos.filter(function (el) { return !marca(el); });
       if (invalidos.length) { invalidos[0].focus(); return; }
-      botao.disabled = true; botaoTxt.textContent = 'Enviando…';
+      botao.disabled = true; botaoTxt.textContent = (AXIS_EN ? 'Sending…' : 'Enviando…');
       fetch('/api/contato', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -253,11 +255,11 @@
       }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (d) {
         if (d && d.ok) {
           var ok = document.createElement('p'); ok.className = 'ct-form ct-ok'; ok.tabIndex = -1; ok.setAttribute('role', 'status');
-          ok.textContent = 'Recebemos a sua mensagem. Respondemos em até um dia útil.';
+          ok.textContent = (AXIS_EN ? 'We received your message. We reply within one business day.' : 'Recebemos a sua mensagem. Respondemos em até um dia útil.');
           contatoForm.replaceWith(ok); ok.focus();
           return;
         }
-        botao.disabled = false; botaoTxt.textContent = 'Enviar';
+        botao.disabled = false; botaoTxt.textContent = (AXIS_EN ? 'Send' : 'Enviar');
         falhou();
       });
     });
@@ -1827,7 +1829,7 @@ function campoDeFluxo(sec, canvas, opts) {
     return v;
   }
   function resumo(campo, valores) {
-    if (!valores.length) return { texto: 'escolher', vazio: true };
+    if (!valores.length) return { texto: (AXIS_EN ? 'choose' : 'escolher'), vazio: true };
     if (valores.length === 1) return { texto: rotuloOpcao(campo, valores[0]), vazio: false };
     if (valores.length === 2) return { texto: valores.map(function (v) { return rotuloOpcao(campo, v); }).join(', '), vazio: false };
     return { texto: rotuloOpcao(campo, valores[0]) + ' +' + (valores.length - 1), vazio: false };
@@ -1850,11 +1852,11 @@ function campoDeFluxo(sec, canvas, opts) {
     if (vazio) vazio.hidden = visiveis > 0;
     if (conta) {
       conta.textContent = filtros.length
-        ? (visiveis === cartoes.length ? 'Mostrando os ' + cartoes.length + ' artigos'
-           : visiveis + ' de ' + cartoes.length + ' artigos')
+        ? (visiveis === cartoes.length ? (AXIS_EN ? 'Showing all ' + cartoes.length + ' articles' : 'Mostrando os ' + cartoes.length + ' artigos')
+           : visiveis + (AXIS_EN ? ' of ' : ' de ') + cartoes.length + (AXIS_EN ? ' articles' : ' artigos'))
         : '';
     }
-    if (rotuloAdd) rotuloAdd.textContent = filtros.length ? 'Filtro' : 'Filtrar artigos';
+    if (rotuloAdd) rotuloAdd.textContent = filtros.length ? (AXIS_EN ? 'Filter' : 'Filtro') : (AXIS_EN ? 'Filter articles' : 'Filtrar artigos');
   }
 
   // ---- popover ----
@@ -1883,7 +1885,7 @@ function campoDeFluxo(sec, canvas, opts) {
       wrap.className = 'ftb-busca';
       busca = document.createElement('input');
       busca.type = 'text'; busca.autocomplete = 'off'; busca.spellcheck = false;
-      busca.placeholder = 'Buscar…';
+      busca.placeholder = (AXIS_EN ? 'Search…' : 'Buscar…');
       busca.setAttribute('aria-label', cfg.rotulo);
       wrap.appendChild(busca); el.appendChild(wrap);
     }
@@ -1903,7 +1905,7 @@ function campoDeFluxo(sec, canvas, opts) {
       visiveis = opcoes.filter(function (o) { return !q || o.rotulo.toLowerCase().indexOf(q) !== -1; });
       if (!visiveis.length) {
         var p = document.createElement('li');
-        p.className = 'ftb-vazio'; p.textContent = 'Nada encontrado';
+        p.className = 'ftb-vazio'; p.textContent = (AXIS_EN ? 'Nothing found' : 'Nada encontrado');
         ul.appendChild(p); return;
       }
       if (cursor > visiveis.length - 1) cursor = visiveis.length - 1;
@@ -2071,11 +2073,11 @@ function campoDeFluxo(sec, canvas, opts) {
       var tok = document.createElement('div');
       tok.className = 'ftb-token'; tok.dataset.id = f.id;
 
-      var sCampo = seg('ftb-seg--campo', campo.rotulo, 'Campo: ' + campo.rotulo + '. Trocar campo.');
+      var sCampo = seg('ftb-seg--campo', campo.rotulo, (AXIS_EN ? 'Field: ' + campo.rotulo + '. Change field.' : 'Campo: ' + campo.rotulo + '. Trocar campo.'));
       sCampo.addEventListener('click', function () {
         abrePop(sCampo, Object.keys(CAMPOS).map(function (k) {
           return { valor: k, rotulo: CAMPOS[k].rotulo, marcada: k === f.campo };
-        }), { rotulo: 'Campo', multi: false, escolher: function (v) {
+        }), { rotulo: (AXIS_EN ? 'Field' : 'Campo'), multi: false, escolher: function (v) {
           f.campo = v; f.op = CAMPOS[v].operadores[0].v; f.valores = [];
           fechaPop(false); desenhaBarra(); aplica();
           var alvo = barra.querySelector('[data-id="' + f.id + '"] .ftb-seg--valor');
@@ -2083,11 +2085,11 @@ function campoDeFluxo(sec, canvas, opts) {
         } });
       });
 
-      var sOp = seg('ftb-seg--op', op ? op.r : f.op, 'Operador: ' + (op ? op.r : f.op) + '. Trocar operador.');
+      var sOp = seg('ftb-seg--op', op ? op.r : f.op, (AXIS_EN ? 'Operator: ' + (op ? op.r : f.op) + '. Change operator.' : 'Operador: ' + (op ? op.r : f.op) + '. Trocar operador.'));
       sOp.addEventListener('click', function () {
         abrePop(sOp, campo.operadores.map(function (o) {
           return { valor: o.v, rotulo: o.r, marcada: o.v === f.op };
-        }), { rotulo: 'Operador', multi: false, escolher: function (v) {
+        }), { rotulo: (AXIS_EN ? 'Operator' : 'Operador'), multi: false, escolher: function (v) {
           var novo = opDe(campo, v);
           f.op = v;
           // de multi para simples: sobra o primeiro valor
@@ -2097,12 +2099,12 @@ function campoDeFluxo(sec, canvas, opts) {
       });
 
       var sVal = seg('ftb-seg--valor' + (r.vazio ? ' ftb-seg--vazio' : ''), r.texto,
-        'Valor: ' + (r.vazio ? 'nenhum' : r.texto) + '. Escolher valor.');
+        (AXIS_EN ? 'Value: ' + (r.vazio ? 'none' : r.texto) + '. Choose value.' : 'Valor: ' + (r.vazio ? 'nenhum' : r.texto) + '. Escolher valor.'));
       sVal.addEventListener('click', function () { abreValor(f, sVal); });
 
       var x = document.createElement('button');
       x.type = 'button'; x.className = 'ftb-x'; x.tabIndex = -1;
-      x.setAttribute('aria-label', 'Remover filtro de ' + campo.rotulo);
+      x.setAttribute('aria-label', (AXIS_EN ? 'Remove filter: ' : 'Remover filtro de ') + campo.rotulo);
       x.innerHTML = '<svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
       x.addEventListener('click', function () { remove(f.id, itens().indexOf(x)); });
 
@@ -2112,7 +2114,7 @@ function campoDeFluxo(sec, canvas, opts) {
 
     if (filtros.length > 1) {
       var lim = document.createElement('button');
-      lim.type = 'button'; lim.className = 'ftb-limpar'; lim.textContent = 'Limpar'; lim.tabIndex = -1;
+      lim.type = 'button'; lim.className = 'ftb-limpar'; lim.textContent = (AXIS_EN ? 'Clear' : 'Limpar'); lim.tabIndex = -1;
       lim.addEventListener('click', limpa);
       barra.appendChild(lim);
     }
@@ -2124,7 +2126,7 @@ function campoDeFluxo(sec, canvas, opts) {
   btnAdd.addEventListener('click', function () {
     abrePop(btnAdd, Object.keys(CAMPOS).map(function (k) {
       return { valor: k, rotulo: CAMPOS[k].rotulo, marcada: false };
-    }), { rotulo: 'Campo', multi: false, escolher: function (v) { fechaPop(false); adiciona(v); } });
+    }), { rotulo: (AXIS_EN ? 'Field' : 'Campo'), multi: false, escolher: function (v) { fechaPop(false); adiciona(v); } });
   });
 
   desenhaBarra();
