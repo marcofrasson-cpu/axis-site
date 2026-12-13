@@ -2242,6 +2242,8 @@ body { overflow-x: clip; }
   color: var(--text-primary); margin: 0;
 }
 .ab-mast-title em { font-style: italic; color: var(--brand-green); }
+/* "endocanabinoide," a 36px passa da coluna em 320px: um degrau abaixo so ali. */
+@media (max-width: 359px) { .ab-mast-title { font-size: 32px; } }
 /* align-items:start, nao end: com o lead em 6 linhas e a ficha em 3, o
    alinhamento pela base deixava um vao morto no topo da coluna direita. */
 .ab-mast-grid {
