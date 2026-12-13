@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="icon" type="image/svg+xml" href="/assets/img/logo.svg?v=3">
-<link rel="stylesheet" href="/assets/css/styles.css?v=202612101713">
+<link rel="stylesheet" href="/assets/css/styles.css?v=202612131200">
 <noscript><style>.reveal,.reveal-stagger [class*="-card"],.blog-highlight.reveal .blog-feature-image,.blog-highlight.reveal .blog-feature-content{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "url": "https://axisfitomed.com.br/en/contato", "name": "Talk to the team — Axis FitoMed", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "url": "https://axisfitomed.com.br/"}, "mainEntity": {"@context": "https://schema.org", "@type": "NGO", "@id": "https://axisfitomed.com.br/#associacao", "name": "Axis FitoMed", "alternateName": "Associação Axis FitoMed", "taxID": "70.363.036/0001-15", "url": "https://axisfitomed.com.br/", "description": "Nonprofit civil association in Florianópolis (SC), Brazil, being set up to grow, prepare and dispense cannabis preparations to its members under Anvisa authorization.", "email": "axisfitomed@gmail.com", "logo": "https://axisfitomed.com.br/assets/img/logo.svg?v=3", "areaServed": {"@type": "City", "name": "Florianópolis"}, "address": {"@type": "PostalAddress", "streetAddress": "Avenida Rio Branco, 817, Sala 902 — Centro Comercial Alexandre Carioni", "addressLocality": "Florianópolis", "addressRegion": "SC", "postalCode": "88015-203", "addressCountry": "BR"}, "contactPoint": {"@type": "ContactPoint", "contactType": "filiação", "email": "axisfitomed@gmail.com", "availableLanguage": "Portuguese", "areaServed": "BR"}}}</script>
 </head>
@@ -49,9 +49,9 @@
         <li><a href="/en">Home</a></li>
         <li><a href="/en/sobre">About</a></li>
         <li><a href="/en/equipe">Team</a></li>
-        <li><a href="/servicos">Services</a></li>
+        <li><a href="/servicos" hreflang="pt-BR">Services</a></li>
         <li><a href="/en/ciencia">Science</a></li>
-        <li><a href="/blog">Blog</a></li>
+        <li><a href="/blog" hreflang="pt-BR">Blog</a></li>
         <li><a href="/en/contato">Contact</a></li>
       </ul>
       <div class="nav-cta">
@@ -82,7 +82,7 @@
       <p class="ct-intro">Ask your questions or request the list of documents to become a member. We reply within one business day. You can write in English.</p>
     </div>
 
-    <form class="ct-form" id="contatoForm" novalidate>
+    <form class="ct-form" id="contatoForm" method="post" action="/api/contato" novalidate>
       <div class="ct-field"><input type="text" id="nome" name="nome" required maxlength="120" autocomplete="name" placeholder=" "><label for="nome">Full name *</label></div>
       <div class="ct-row">
         <div class="ct-field"><input type="email" id="email" name="email" required maxlength="254" autocomplete="email" placeholder=" "><label for="email">Email *</label></div>
@@ -100,7 +100,7 @@
       </div>
       <div class="ct-field"><textarea id="mensagem" name="mensagem" rows="3" maxlength="5000" placeholder=" "></textarea><label for="mensagem">Message</label></div>
       <p class="ct-privacy-note">Do not send test results, medical reports or sensitive clinical information through this form. When needed, our team will request this information through a secure channel.</p>
-      <label class="ct-consent"><input type="checkbox" id="consent" required><span>I agree to be contacted by Axis FitoMed about my request and to the processing of my data for that purpose, under the <a href="/privacidade">Privacy Policy (PT)</a>.</span></label>
+      <label class="ct-consent"><input type="checkbox" id="consent" required><span>I agree to be contacted by Axis FitoMed about my request and to the processing of my data for that purpose, under the <a href="/privacidade" hreflang="pt-BR">Privacy Policy</a>.</span></label>
       <!-- campo-isca: fora da tela e fora do Tab; so robo preenche -->
       <div class="ct-isca" aria-hidden="true"><label for="site">Site</label><input type="text" id="site" name="site" tabindex="-1" autocomplete="off"></div>
       <button type="submit" class="btn btn-primary ct-submit"><span class="ct-submit-txt">Send</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -139,17 +139,17 @@
           <li><a href="/en">Home</a></li>
           <li><a href="/en/sobre">About</a></li>
           <li><a href="/en/equipe">Team</a></li>
-          <li><a href="/servicos">Services</a></li>
+          <li><a href="/servicos" hreflang="pt-BR">Services</a></li>
           <li><a href="/en/ciencia">Science</a></li>
-          <li><a href="/blog">Blog</a></li>
+          <li><a href="/blog" hreflang="pt-BR">Blog</a></li>
           <li><a href="/en/contato">Contact</a></li>
         </ul>
       </div>
       <div class="pf-col pf-col--inst">
         <h2>Legal</h2>
         <ul>
-          <li><a href="/privacidade">Privacy Policy (PT)</a></li>
-          <li><a href="/termos">Terms of Use (PT)</a></li>
+          <li><a href="/privacidade" hreflang="pt-BR">Privacy Policy</a></li>
+          <li><a href="/termos" hreflang="pt-BR">Terms of Use</a></li>
         </ul>
       </div>
       <div class="pf-col pf-col--contato">
@@ -179,7 +179,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=202612101713"></script>
+<script src="/assets/js/main.js?v=202612131200"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

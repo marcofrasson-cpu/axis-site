@@ -82,6 +82,8 @@ def gera(p):
     # links internos para as 5 paginas traduzidas
     for q in PAGINAS:
         s = s.replace('href="%s"' % pt_url(q), 'href="%s"' % en_url(q))
+    # paginas que so existem em portugues: o link diz isso (o CSS poe "(PT)")
+    s = re.sub(r'href="(/(?:servicos|blog|privacidade|termos)(?:[#/][^"]*)?)"', r'href="\1" hreflang="pt-BR"', s)
     # o assunto vai para a API em portugues (lista fechada la); so o texto visivel muda
     s = re.sub(r'<option>([^<]+)</option>', lambda m: '<option value="%s">%s</option>' % (m.group(1), m.group(1)), s)
     s = s.replace('<a class="btn btn-primary nav-btn"', lang_link(p, False) + '<a class="btn btn-primary nav-btn"', 1)
